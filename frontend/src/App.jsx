@@ -60,7 +60,7 @@ export default function App() {
   if (!state) {
     return (
       <div className="loading">
-        {offline ? "Cannot reach the backend on port 4000. Start it with: cd backend && npm run dev" : "Loading…"}
+        {offline ? "Cannot reach the backend API. Locally, start it with: cd backend && npm run dev" : "Loading…"}
       </div>
     );
   }

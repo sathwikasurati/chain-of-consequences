@@ -36,7 +36,16 @@ export default function ChainPanel({ status, actors, run, busy, compact }) {
           </table>
         </>
       ) : (
-        <p className="muted small">Not connected: {chain?.reason || "unknown"}. The app still works and labels every commitment as an off-chain record.</p>
+        <>
+          <p className="muted small">
+            Not connected: {chain?.reason || "unknown"}. The app still works and labels every commitment as an off-chain record.
+          </p>
+          {status?.persistence && !status.persistence.durable && (
+            <p className="muted small">
+              Demo persistence: ephemeral serverless memory/tmp (state may reset across cold starts or instances unless an external store is configured).
+            </p>
+          )}
+        </>
       )}
     </div>
   );

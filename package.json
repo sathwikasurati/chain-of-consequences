@@ -1,0 +1,13 @@
+{
+  "name": "chain-of-consequences",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=frontend",
+    "selftest": "npm run selftest --workspace=backend"
+  }
+}

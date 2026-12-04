@@ -27,6 +27,10 @@ export function status() {
 
 export async function initChain() {
   ctx = null;
+  if (process.env.VERCEL && !process.env.RPC_URL) {
+    lastReason = "No RPC_URL configured in serverless environment (running in off-chain mode).";
+    return status();
+  }
   if (!fs.existsSync(CONTRACT_FILE)) {
     lastReason = "shared/escrow.json not found. Deploy the contract first (contracts folder: npm run deploy:local).";
     return status();
@@ -52,6 +56,9 @@ export async function initChain() {
       );
     }
     const accounts = await provider.send("eth_accounts", []);
+    if (!accounts || accounts.length === 0) {
+      throw new Error("RPC node provides no unlocked demo accounts; running in off-chain mode.");
+    }
     ctx = { provider, address: info.address, abi: info.abi, accounts, chainId: chainId.toString() };
     lastReason = null;
   } catch (e) {
